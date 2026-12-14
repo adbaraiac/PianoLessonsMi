@@ -2090,7 +2090,7 @@ html {
   max-width: 34rem;
 }
 
-.signup-price {
+.signup-intro {
   font-size: 0.95rem;
   line-height: 1.45;
   text-align: center;
@@ -2146,3 +2146,17 @@ html {
 
 .first-song-kit { margin-top: 2.5rem; }
 .signup-title .nobr { white-space: nowrap; }
+
+.signup-pricing-link {
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 0;
+}
+.signup-pricing-link a {
+  display: inline-block;
+  padding: 0.6rem 0.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
