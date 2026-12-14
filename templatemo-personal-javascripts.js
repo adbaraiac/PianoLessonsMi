@@ -546,7 +546,11 @@ function initBookingForm() {
       fireConversionOnce();
       sentSlot.textContent = pairs.length
         ? pairs.join('  ·  ')
-        : "We'll text you shortly to find a time that works.";
+        // Reply the way they asked to be reached: a parent who left only an
+        // email should not be told to watch for a text.
+        : data.parentPhone
+          ? "We'll text you shortly to find a time that works."
+          : "We'll email you shortly to find a time that works.";
       form.hidden = true;
       sentPanel.hidden = false;
       sentPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
