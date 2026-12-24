@@ -1,18 +1,19 @@
 /* PorchNote site switches. Edit the values here; every page reads this one file.
  *
- * OPS_APP_URL       Address of the new operations app (e.g. "https://team.porchnotemusic.com").
+ * OPS_APP_URL       Address of the new operations app ("https://app.porchnotemusic.com" once it's live).
  *                   EMPTY = /apply/ goes to the existing /careers/ form and /get-started/ goes to the
  *                   existing /#contact form, so nothing breaks before the app is live.
  * FIRST_NOTES_LIVE  Shows the First Notes nav link and product card. Owner decision (2026-11-23):
  *                   keep false until First Notes paid sales open.
  * TEACH_PAY         Teacher pay shown on /teach/. `confirmed: false` = the page does NOT show a number.
  *                   Always per completed lesson; never hourly; never a promise of students.
+ *                   Owner decision 2026-12-24: generally $30–$40, set individually per teacher.
  */
 window.PN_SITE = {
   OPS_APP_URL: '',
   FIRST_NOTES_LIVE: false,
   FIRST_NOTES_URL: 'https://learn.porchnotemusic.com/',
-  TEACH_PAY: { confirmed: false, min: 30, max: 35, unit: 'per completed 30-minute lesson' },
+  TEACH_PAY: { confirmed: true, min: 30, max: 40, unit: 'per completed 30-minute lesson' },
 };
 
 (function () {
@@ -27,7 +28,7 @@ window.PN_SITE = {
     if (pay && pay.confirmed) {
       var range = pay.min === pay.max ? '$' + pay.min : '$' + pay.min + '–$' + pay.max;
       document.querySelectorAll('[data-teach-pay]').forEach(function (el) {
-        el.textContent = range + ' ' + pay.unit + '. Pay depends on the lessons you complete; we can’t guarantee a number of students.';
+        el.textContent = 'Generally ' + range + ' ' + pay.unit + ', set individually based on experience. Pay depends on the lessons you complete; we can’t guarantee a number of students.';
       });
     }
   }
