@@ -2160,3 +2160,58 @@ html {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Testimonial and recital photo next to the signup form. */
+.signup-proof {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.signup-quote,
+.signup-recital {
+  margin: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.signup-quote { padding: 1.1rem 1.25rem; }
+.signup-quote blockquote {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.signup-quote figcaption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.signup-recital { padding: 0.6rem 0.6rem 0.8rem; }
+.signup-recital img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.signup-recital figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+.signup-recital strong { color: var(--color-accent); }
+
+@media (min-width: 960px) {
+  /* Wider than the narrow column so the form keeps its size. */
+  .signup-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    width: min(62rem, 100vw - 5rem);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+  .signup-proof { margin-top: 0; }
+}
